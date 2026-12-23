@@ -1,0 +1,13 @@
+q,metric,value
+Q1,Delivered orders (16 weeks),"316,981"
+Q2,Top Net GMV city,"Bengaluru (32,768,928.70)"
+Q3,Night order share (%),16.89%
+Q4,AOV Night / Day,475.08 / 575.30
+Q5,On-time % Night / Day,80.31% / 66.58%
+Q6,Pre-pkg/store CM Night / Day,417.81 / 543.76
+Q7,Lowest night CM city,Gurugram (413.85)
+Q8,Night repeat rate (%),85.72%
+Q9,Refund rate % Night / Day,3.85% / 1.69%
+Q10,Duplicate order_id rows removed,"3,702"
+Q11,Raw UTC rows,"102,224"
+Q12,Experiment lift (free_delivery vs control),14.85% (z=6.39)
