@@ -45,6 +45,20 @@ def _numeric_series(df: pd.DataFrame, col: str) -> pd.Series:
     return pd.to_numeric(cleaned, errors="coerce")
 
 
+def render_cfo_memo() -> None:
+    st.subheader("CFO Memo — Night vs. Day Delivery Performance")
+    st.caption("16 weeks since 28 Sep 2026 (IST) | Pre-packaging & store fixed-cost CM")
+    st.markdown(
+        """
+        **Executive Summary**  
+        Across **316,981** cleaned delivered orders, Night delivery contributes **16.89%** of volume with higher on-time SLA (**80.31%** vs. **66.58%** Day) and strong repeat retention (**85.72%**). However, Night AOV is lower (**475.08** vs. **575.30**), pre-packaging/store CM trails Day (**417.81** vs. **543.76**, lowest in **Gurugram** at **413.85**), and refund rates are elevated (**3.85%** vs. **1.69%**). **Bengaluru** leads Net GMV (**32.77M**).
+
+        **Experiment & Recommendation**  
+        The `free_delivery` experiment lifts night orders per user by **14.85%** (`z = 6.39`). Roll out selectively to high-retention cohorts while pairing with refund/SLA controls and city-level CM guardrails (especially in Gurugram).
+        """
+    )
+
+
 @st.cache_data
 def load_dashboard_data():
     if (DATA_DIR / "orders.csv").exists():
@@ -114,7 +128,9 @@ if data["mode"] == "precomputed_outputs":
     c3.metric("Night AOV", f"₹{_extract_number(ans.get('Q4', ''), 0)}")
     c4.metric("Experiment Lift", _extract_number(ans.get("Q12", ""), 0))
 
-    tab1, tab2, tab3 = st.tabs(["Overview", "City Diagnostics", "Cleaning Audit"])
+    tab1, tab2, tab3, tab4 = st.tabs(
+        ["Overview", "City Diagnostics", "Cleaning Audit", "CFO Memo"]
+    )
 
     with tab1:
         st.subheader("12 Business Questions Summary")
@@ -149,6 +165,9 @@ if data["mode"] == "precomputed_outputs":
         else:
             st.warning("`outputs/cleaning_audit.csv` not found.")
 
+    with tab4:
+        render_cfo_memo()
+
     st.caption("Cloud mode: rendered from precomputed CSVs in `outputs/` (raw `data/*.csv` excluded via `.gitignore`).")
 else:
     delivered_sl = data["delivered_sl"]
@@ -161,7 +180,9 @@ else:
         else delivered_sl[delivered_sl["city_clean"] == selected_city]
     )
 
-    tab1, tab2, tab3 = st.tabs(["Overview", "Night vs Day", "Experiment"])
+    tab1, tab2, tab3, tab4 = st.tabs(
+        ["Overview", "Night vs Day", "Experiment", "CFO Memo"]
+    )
 
     with tab1:
         c1, c2, c3, c4 = st.columns(4)
@@ -192,3 +213,6 @@ else:
         )
         st.dataframe(data["exp_summary"], use_container_width=True)
         st.bar_chart(data["exp_summary"]["mean_per_user"])
+
+    with tab4:
+        render_cfo_memo()
